@@ -7,16 +7,19 @@
 
 ## Properties
 
-| Property   | Attribute | Description | Type             | Default         |
-| ---------- | --------- | ----------- | ---------------- | --------------- |
-| `menuData` | --        |             | `IMenuItemProps` | `{ props: {} }` |
+| Property   | Attribute | Description | Type             | Default                                                                                   |
+| ---------- | --------- | ----------- | ---------------- | ----------------------------------------------------------------------------------------- |
+| `menuData` | --        |             | `IMenuItemProps` | `{     props: {},     component: '',     editor: {} as Editor,     extensionName: ''   }` |
+
+
+## Events
+
+| Event           | Description | Type               |
+| --------------- | ----------- | ------------------ |
+| `handleCommand` |             | `CustomEvent<any>` |
 
 
 ## Dependencies
-
-### Used by
-
- - [xy-menu-bar](../xy-menu-bar)
 
 ### Depends on
 
@@ -25,9 +28,8 @@
 ### Graph
 ```mermaid
 graph TD;
-  xy-button-menu --> xy-icon
-  xy-menu-bar --> xy-button-menu
-  style xy-button-menu fill:#f9f,stroke:#333,stroke-width:4px
+  xy-button-menu-copy --> xy-icon
+  style xy-button-menu-copy fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------

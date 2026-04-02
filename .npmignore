@@ -1,0 +1,8 @@
+dist/**/*.map
+loader/**/*.map
+.stencil
+www
+node_modules
+src
+.vscode
+*.log

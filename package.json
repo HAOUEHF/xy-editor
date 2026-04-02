@@ -1,7 +1,8 @@
 {
   "name": "xy-editor",
   "version": "0.0.1",
-  "description": "Stencil Component Starter",
+  "description": "A customizable rich text editor web component built with Stencil and TipTap.",
+  "private": false,
   "main": "dist/index.cjs.js",
   "module": "dist/index.js",
   "types": "dist/types/index.d.ts",
@@ -22,6 +23,10 @@
     "type": "git",
     "url": "https://github.com/ionic-team/stencil-component-starter.git"
   },
+  "bugs": {
+    "url": "https://github.com/ionic-team/stencil-component-starter/issues"
+  },
+  "homepage": "https://github.com/ionic-team/stencil-component-starter#readme",
   "files": [
     "dist/",
     "loader/"
@@ -31,8 +36,28 @@
     "dev": "stencil build --dev --watch --serve",
     "test": "stencil test --spec --e2e",
     "test.watch": "stencil test --spec --e2e --watchAll",
-    "g": "stencil generate"
+    "g": "stencil generate",
+    "prepublishOnly": "npm run build"
   },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "editor",
+    "rich-text",
+    "tiptap",
+    "stencil",
+    "web-components"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "",
   "devDependencies": {
     "@commitlint/cli": "^19.6.1",
     "@commitlint/config-conventional": "^19.6.0",

@@ -9,16 +9,11 @@ import svgPlugin from './rollup-plugin-svg'
 
 export const config: Config = {
   namespace: 'xy-editor',
+  sourceMap: false,
   globalStyle: 'src/global/global.css',
   outputTargets: [
     {
       type: 'dist',
-      esmLoaderPath: '../loader'
-    },
-    {
-      type: 'dist-custom-elements',
-      customElementsExportBehavior: 'auto-define-custom-elements',
-      externalRuntime: false
     },
     {
       type: 'docs-readme'

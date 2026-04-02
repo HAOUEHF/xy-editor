@@ -11,7 +11,7 @@ export class XyColorPicker {
     r: 255,
     g: 255,
     b: 255,
-    a: 255
+    a: 1
   }
   @Prop() presetColors: Array<string> = [
     '#ff4500',
@@ -113,7 +113,7 @@ export class XyColorPicker {
     this.pointStyle.top = `${100 - v * 100}%`
     this.pointStyle.left = `${s * 100}%`
 
-    this.hueSliderStyle.left = `${(this.hue / 360) * 100}%;`
+    this.hueSliderStyle.left = `${(this.hue / 360) * 100}%`
   }
 
   @Watch('alpha')
@@ -125,7 +125,7 @@ export class XyColorPicker {
       a: this.alpha
     })
     this.diamondStyle.backgroundColor = this.colorObj().rgba
-    this.alphaSliderStyle.left = `${this.alpha >= 1 ? 'calc(100% - 6px)' : this.alpha * 100 + '%'};`
+    this.alphaSliderStyle.left = `${this.alpha >= 1 ? 'calc(100% - 6px)' : this.alpha * 100 + '%'}`
   }
 
   mousedownSV = (e: MouseEvent) => {
@@ -169,10 +169,11 @@ export class XyColorPicker {
 
   handleChangeSV = (e: MouseEvent) => {
     if (!this.saturationEl) return
+    const rect = this.saturationEl.getBoundingClientRect()
     let w = this.saturationEl.clientWidth
     let h = this.saturationEl.clientHeight
-    let x = e.pageX - this.saturationEl.getBoundingClientRect().left
-    let y = e.pageY - this.saturationEl.getBoundingClientRect().top
+    let x = e.clientX - rect.left
+    let y = e.clientY - rect.top
     x = x < w && x > 0 ? x : x > w ? w : 0
     y = y < h && y > 0 ? y : y > h ? h : 0
     // 计算饱和度和亮度
@@ -192,9 +193,10 @@ export class XyColorPicker {
   }
 
   handleChangeHue = (e: MouseEvent) => {
-    if (!this.hueSliderEl || !this.saturationEl) return
+    if (!this.hueSliderEl) return
+    const rect = this.hueSliderEl.getBoundingClientRect()
     let w = this.hueSliderEl.clientWidth
-    let x = e.pageX - this.saturationEl.getBoundingClientRect().left
+    let x = e.clientX - rect.left
     x = x < w && x > 0 ? x : x > w ? w : 0
     // 计算色调
     this.hue = Math.floor((x / w) * 360 + 0.5)
@@ -210,10 +212,11 @@ export class XyColorPicker {
   }
 
   handleChangeAlpha = (e: MouseEvent) => {
-    if (!this.alphaSliderEl || !this.saturationEl) return
+    if (!this.alphaSliderEl) return
+    const rect = this.alphaSliderEl.getBoundingClientRect()
 
     let w = this.alphaSliderEl.clientWidth
-    let x = e.pageX - this.saturationEl.getBoundingClientRect().left
+    let x = e.clientX - rect.left
     x = x < w && x > 0 ? x : x > w ? w : 0
     // 计算透明度
     this.alpha = Math.floor((x / w) * 100 + 0.5) / 100
@@ -277,8 +280,6 @@ export class XyColorPicker {
 
   presetChange = (item: any) => {
     if (/^#?([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(item)) {
-      console.log(item)
-
       let { r, g, b, a } = this.hex2rgba(item)
       this.red = r
       this.green = g
@@ -438,7 +439,8 @@ export class XyColorPicker {
   }
 
   componentWillLoad() {
-    let { r, g, b, a } = this.parseColor(this.color)
+    let color = this.parseColor(this.color) || { r: 255, g: 255, b: 255, a: 1 }
+    let { r, g, b, a } = color
     this.red = r
     this.green = g
     this.blue = b
@@ -467,7 +469,9 @@ export class XyColorPicker {
               <div class="slider" style={{ ...this.alphaSliderStyle }}></div>
               <div
                 style={{
-                  backgroundColor: `linear-gradient(to right, rgba(0,0,0,0), ${this.colorObj().rgb});width: 100%;height: 100%`
+                  background: `linear-gradient(to right, rgba(0,0,0,0), ${this.colorObj().rgb})`,
+                  width: '100%',
+                  height: '100%'
                 }}
               ></div>
             </div>

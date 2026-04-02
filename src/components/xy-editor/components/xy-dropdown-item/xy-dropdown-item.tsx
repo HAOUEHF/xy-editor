@@ -1,4 +1,4 @@
-import { Component, Prop, State, Host, h, Event, EventEmitter, getElement, Element } from '@stencil/core'
+import { Component, Prop, Host, h, Event, EventEmitter, Element } from '@stencil/core'
 
 @Component({
   tag: 'xy-dropdown-item',
@@ -10,13 +10,12 @@ export class XyDropdownItem {
   @Prop() icon: string = ''
   @Prop() data: any = {}
   @Event()
-  dropdownItemClick!: EventEmitter<void>
+  dropdownItemClick!: EventEmitter<any>
   handleClick = (event: MouseEvent) => {
-    console.log(event)
     event.stopPropagation()
-    const parent = getElement(this).parentElement
-    // if (this.disabled || parent?.getAttribute('data-tag') === 'popover-trigger') return
-    // this.dropdownItemClick.emit(this.data)
+    if (this.disabled) return
+
+    this.dropdownItemClick.emit(this.data)
   }
   render() {
     return (

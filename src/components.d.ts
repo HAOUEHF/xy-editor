@@ -174,7 +174,7 @@ declare global {
         new (): HTMLXyDropLinkElement;
     };
     interface HTMLXyDropdownElementEventMap {
-        "command": any;
+        "editorCommand": any;
     }
     interface HTMLXyDropdownElement extends Components.XyDropdown, HTMLStencilElement {
         addEventListener<K extends keyof HTMLXyDropdownElementEventMap>(type: K, listener: (this: HTMLXyDropdownElement, ev: XyDropdownCustomEvent<HTMLXyDropdownElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -197,7 +197,7 @@ declare global {
         new (): HTMLXyDropdownGroupElement;
     };
     interface HTMLXyDropdownItemElementEventMap {
-        "dropdownItemClick": void;
+        "dropdownItemClick": any;
     }
     interface HTMLXyDropdownItemElement extends Components.XyDropdownItem, HTMLStencilElement {
         addEventListener<K extends keyof HTMLXyDropdownItemElementEventMap>(type: K, listener: (this: HTMLXyDropdownItemElement, ev: XyDropdownItemCustomEvent<HTMLXyDropdownItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -244,7 +244,7 @@ declare global {
         new (): HTMLXyPopoverElement;
     };
     interface HTMLXySelectElementEventMap {
-        "command": any;
+        "editorCommand": any;
     }
     interface HTMLXySelectElement extends Components.XySelect, HTMLStencilElement {
         addEventListener<K extends keyof HTMLXySelectElementEventMap>(type: K, listener: (this: HTMLXySelectElement, ev: XySelectCustomEvent<HTMLXySelectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -305,7 +305,7 @@ declare namespace LocalJSX {
     | null;
     }
     interface XyDropdown {
-        "onCommand"?: (event: XyDropdownCustomEvent<any>) => void;
+        "onEditorCommand"?: (event: XyDropdownCustomEvent<any>) => void;
         "placement"?: Placement;
         "trigger"?: 'click' | 'hover';
     }
@@ -316,7 +316,7 @@ declare namespace LocalJSX {
         "data"?: any;
         "disabled"?: boolean;
         "icon"?: string;
-        "onDropdownItemClick"?: (event: XyDropdownItemCustomEvent<void>) => void;
+        "onDropdownItemClick"?: (event: XyDropdownItemCustomEvent<any>) => void;
     }
     interface XyDropdownMenu {
     }
@@ -350,7 +350,7 @@ declare namespace LocalJSX {
         "disabled"?: boolean;
         "groupField"?: string;
         "groupLabel"?: string;
-        "onCommand"?: (event: XySelectCustomEvent<any>) => void;
+        "onEditorCommand"?: (event: XySelectCustomEvent<any>) => void;
     }
     interface IntrinsicElements {
         "xy-button-menu": XyButtonMenu;

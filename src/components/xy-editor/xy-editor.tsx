@@ -130,8 +130,6 @@ export class XyEditor {
     ].filter(item => {
       return this.menuBar.includes(item.name)
     })
-    console.log('menuExtensions', menuExtensions)
-
     return [...coreExtensions, ...menuExtensions]
   }
 
@@ -145,7 +143,6 @@ export class XyEditor {
     }
   }
   async componentWillLoad() {
-    console.log('父生命周期：componentWillLoad', this)
     this.getMenuBarList()
     setTimeout(() => {
       if (this.el) {
@@ -165,14 +162,12 @@ export class XyEditor {
   }
 
   async componentDidLoad() {
-    console.log('父生命周期：componentDidLoad')
-    console.log(this.el, this.el?.shadowRoot?.querySelector('.editor-content'))
     i18next.init({
       lng: this.language
     })
   }
   handleOnCommand = (event: CustomEvent) => {
-    console.log('handleOnCommand', event.detail)
+    return event.detail
   }
   render() {
     return (

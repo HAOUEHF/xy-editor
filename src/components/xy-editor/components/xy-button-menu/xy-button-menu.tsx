@@ -1,7 +1,8 @@
-import { Component, Prop, State, h, Host, Element, getElement, Event, EventEmitter } from '@stencil/core'
+import { Component, Prop, h, Host, Element, Event, EventEmitter } from '@stencil/core'
 import type { XYMenuBarItem } from '@/types/XYButtonMenu'
 import { useTooltip } from '@/hooks'
 import { Editor } from '@tiptap/core'
+
 export interface IMenuItemProps {
   props: Partial<XYMenuBarItem>
   component?: any
@@ -11,7 +12,7 @@ export interface IMenuItemProps {
 
 @Component({
   tag: 'xy-button-menu',
-  styleUrl: 'xy-button-menu.scss',
+  styleUrl: 'xy-button-menu.scss'
 })
 export class XYButtonMenu {
   @Prop() menuData: IMenuItemProps = {
@@ -21,79 +22,69 @@ export class XYButtonMenu {
     extensionName: ''
   }
 
-  // 使用对象解构简化初始化
-  @State() private buttonState: Pick<
-    XYMenuBarItem,
-    'isActive' | 'isDropdown' | 'name' | 'shortcutKeys' | 'icon' | 'command' | 'disabled' | 'component' | 'render'
-  > = {
-    isActive: this.menuData.props?.isActive ?? false,
-    isDropdown: this.menuData.props?.isDropdown ?? false,
-    name: this.menuData.props?.name ?? '',
-    shortcutKeys: this.menuData.props?.shortcutKeys ?? '',
-    icon: this.menuData.props?.icon ?? '',
-    command: this.menuData.props?.command ?? (() => {}),
-    disabled: this.menuData.props?.disabled ?? false,
-    component: this.menuData?.component ?? '',
-    render: this.menuData.props?.render ?? null
-  }
-  @State() isActive: boolean = false
   @Element() el!: HTMLElement
-  @State() isDropdownShow: boolean = false
-  @State() dropEl!: HTMLElement
-
-  dropdownContent: HTMLElement | null = null
 
   @Event()
   handleCommand!: EventEmitter<any>
 
   private handleButtonClick = () => {
-    if (this.buttonState.disabled) return
-    if (this.buttonState.isDropdown) {
+    if (this.menuData.props?.disabled || this.menuData.props?.isDropdown) {
       return
     }
-    // 执行命令并触发事件
-    this.buttonState.command?.()
+
+    this.menuData.props?.command?.()
     this.handleCommand.emit()
   }
 
-  componentWillLoad() {
-    setTimeout(() => {
-      const menuEl = this.el
-      if (menuEl) {
-        const xyEditor = getElement(document.querySelector('xy-editor'))
-        const theme = xyEditor.getAttribute('theme')
+  componentDidLoad() {
+    const rootNode = this.el.getRootNode()
+    const host = rootNode instanceof ShadowRoot ? (rootNode.host as HTMLElement) : this.el.closest('xy-editor')
+    const theme = host?.getAttribute('theme') || 'light'
+    const tooltipTarget = this.el.querySelector('[data-role="menu-trigger"]') as HTMLElement
 
-        useTooltip({
-          el: menuEl,
-          props: {
-            theme
-          }
-        })
-      }
-    }, 0)
+    useTooltip({
+      el: tooltipTarget || this.el,
+      props: { theme }
+    })
   }
 
-  async componentDidLoad() {}
+  private renderMenuTrigger() {
+    const { props } = this.menuData
+    const isDropdown = props?.isDropdown ?? false
+    const disabled = props?.disabled ?? false
 
-  render() {
-    const { isDropdown, name, shortcutKeys, icon, disabled, component, render } = this.buttonState
-    if (render) {
-      console.log(render)
-    }
     return (
-      <Host
+      <div
         class={{
           'xy-button-menu': true,
-          'xy-button-menu--active': this.menuData.props.isActive ?? false,
+          'xy-button-menu--active': props?.isActive ?? false,
           'xy-button-menu--disabled': disabled
         }}
-        data-name={name}
-        data-shortcutKeys={shortcutKeys}
-        onClick={this.handleButtonClick}
+        data-role="menu-trigger"
+        data-name={props?.name ?? ''}
+        data-shortcutKeys={props?.shortcutKeys ?? ''}
       >
-        {icon && !render ? <xy-icon name={icon}></xy-icon> : render && render()}
+        {props?.icon ? <xy-icon name={props.icon}></xy-icon> : null}
         {isDropdown && <xy-icon name="DownIcon" width={10} height={10}></xy-icon>}
-      </Host>
+      </div>
     )
+  }
+
+  render() {
+    const { props, component, extensionName } = this.menuData
+    const isDropdown = props?.isDropdown ?? false
+
+    if (isDropdown && component) {
+      return (
+        <Host>
+          <xy-popover trigger="click" placement="bottom-start">
+            <div slot="trigger">{this.renderMenuTrigger()}</div>
+            {h(component['$tag$'], { attrs: { ...props }, name: extensionName })}
+          </xy-popover>
+        </Host>
+      )
+    }
+
+    return <Host onClick={this.handleButtonClick}>{this.renderMenuTrigger()}</Host>
   }
 }

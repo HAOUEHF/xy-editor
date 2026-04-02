@@ -1,4 +1,4 @@
-import { Component, Prop, State, Host, h } from '@stencil/core'
+import { Component, Prop, Host, h } from '@stencil/core'
 
 @Component({
   tag: 'xy-dropdown-group',

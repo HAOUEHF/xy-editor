@@ -86,7 +86,6 @@ export class XyDropdown {
           const { x: arrowX, y: arrowY } = arrowData
           const placement = (middlewareData.offset?.placement ?? this.placement) as StaticSide
           const mainPlacement = placement.split('-')[0] as StaticSide
-          console.log('mainPlacement', mainPlacement)
           if (!Object.keys(STATIC_SIDE_MAP).includes(mainPlacement)) {
             console.error('Invalid placement:', mainPlacement)
             return
@@ -113,8 +112,6 @@ export class XyDropdown {
    */
   @Watch('open')
   watchOpen(newValue: boolean) {
-    console.log('watchOpen', newValue)
-
     if (newValue) {
       // 弹出层打开时，开启 autoUpdate 自动更新位置
       if (this.triggerEl && this.floatingEl) {
@@ -142,11 +139,10 @@ export class XyDropdown {
     }
   }
 
-  @Event() command!: EventEmitter<any>
+  @Event() editorCommand!: EventEmitter<any>
   @Listen('dropdownItemClick')
   listenClick(event: CustomEvent) {
-    console.log('dropdownItemClick', event)
-    this.command.emit(event.detail)
+    this.editorCommand.emit(event.detail)
     this.open = false
   }
 
